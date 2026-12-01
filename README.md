@@ -46,20 +46,24 @@ to the end of this section for the results.
 First, we'll need a way to access memory, so we'll need some load and store
 instructions. It's observable by a system bus (i.e., MMIO) whether or not an
 S-mode access is done atomically for a 32-bit word, for a 16-bit halfword, or
-for a byte. Accordingly, we will need native instructions in M-mode for all 
+for a byte. Accordingly, we will need native instructions in M-mode for all
 widths.
 
 To avoid sign extension hardware, we can avoid the signed variants. To avoid an
 adder, we can require that either the base register is x0 or the immediate is
-0. This allows loading and storing x1 to any absolute address in the 4096-byte
+0. This allows loading and storing to any absolute address in the 4096-byte
 region around 0.
 
 We could try to avoid a register file by only allowing the x1 register beyond
-x0. This would allow indirect loads that destroy the address , which is useful,
-but only indirect stores of the address itself, which is basically useless.
+x0. This would allow indirect loads that destroy the address, which is useful,
+but only indirect stores of the address itself or zero, which is basically
+useless.
+
 Accordingly, to provide general stores of any value to any address, we need at
-least two registers, and if we need two, we may as well support a full 32 in
-SRAM.
+least two registers, and if we need two, then we'll need muxing to select the
+registers to be interfaced with the rest of the CPU. We can avoid such muxing
+by using an SRAM, and that allows us to jump straight to 32 registers.  (This
+should not be taken as the final shape of the register file though.)
 
 A chain of loads and stores allows no decision-making about what to do in what
 order: we cannot form an algorithm. Adding jalr with 0 offset and x0 dest gives
