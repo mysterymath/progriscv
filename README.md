@@ -1,79 +1,101 @@
-# Progressive RISC-V
+# Progressive Discrete RISC-V
 
-This project aims to build a modern RISC-V implementation progressively,
-starting at a "Turing tarpit" and smoothly sliding into an in-order classic
-RISC pipeline with an MMU that can run Doom and Linux. (Yes, it can run Doom.
-Yes, it can run Linux. Well, that's the *idea*, anyway.)
+This project aims to build a modern RISC-V computer, capable of running e.g.
+Doom on Linux with an MMU.  The project is unusual in three respects.
 
-Starting so simply demonstrates the *essence* of computing. And indeed, instead
-of starting with a computer with very few capabilities that we gradually add
-on to, we will *start* with a computer that can run Doom and Linux. Just
-unbearably slowly. We will also show some simple applications that work
-practically fast, even on such a simple machine.
+## Transparency
 
-Given the universality of a Turing machine, most developments in computer
-architecture serve the goal of *accelerating* a machine. Accordingly, we will
-build progressively faster machines by accelerating what we already have. We
-will design and break "accelerator boards" out of the machine to make it go
-dramatically, impossibly faster, and we will carry these boards forward from
-iteration to iteration as the machine continues to evolve. These boards will
-eventually come to encompass our goal.
+The computer aims to be as transparent as possible, with nothing ever hidden
+or up its sleeve.  Accordingly, every aspect of the system will be well
+documented, and no logical design will be hidden inside of a black box component.
 
-## Minimal Emulator
+### Discrete components
 
-The goal of the minimal emulator will be to prototype the minimal Turing tarpit
-in software. We'll need to look ahead to what is efficiently implementable in
-hardware; if we get this wrong, we'll go back and revise.
+The project must bottom out somewhere; to create a computer from scratch, one
+must first create the universe.  An ideal point would be "discrete components":
+ones where their innards are not themselves circuits of smaller components.
+This isn't actually an obvious distinction; for example, the common 2N7000
+discrete MOSFET is actually made up of thousands of tiny cells, all wired in
+parallel.  However, the circuit connecting these cells isn't "electronically
+interesting", as it merely connects all of the gates, drains, and sources in
+parallel.  Accordingly, we will consider a component discrete when its internal
+structure is not a non-trivial circuit of smaller components.
 
-RISC-V is designed such that *traps* in M (machine) mode can emulate
-unhandled instructions in S (supervisor) mode. Linux and other host operating
-systems run in S mode, and "baremetal" game implementations (e.g. Doom) can be
-made to as well. Accordingly, the goal will be to find a minimal subset of M
-that can allow traps to present a sufficiently complete S execution environment
-(SEE) for Linux and Doom.
+### IC Modeling
 
-C compilers can typically compile all the way down to RV32I, but Linux requires
-RV32IMA, so that's a good bet for the S instruction set. We'll also need some
-minimum subset of CSRs, ideally the whole set specified as must-carry in S,
-plus any that are known to be required by Linux. (Other projects have collected
-these.)
+Unfortunately, the project's capability and speed goals make using only
+discrete components utterly impractical.  For example, a single bit of memory
+requires there to be an individual object somewhere in the world that
+corresponds to it.  Our project may require around 64 MiB of RAM, which would be
+over 512 million such objects.  Not a plausible thing to place in a PCB order,
+and it wouldn't be fast enough.
 
-### Instruction set
+Accordingly, we must find a principled way to make use of integrated circuits.
+To do so, before we allow the use of an IC in the project, we will build an
+accurate, but possibly slower, model of the IC using components currently
+allowed in the project.
 
-We need to determine the minimal set of M needed. We'll derive this below; skip
-to the end of this section for the results.
+Then, the question becomes, what is a sufficiently accurate model? Generally, a
+model is accurate when, if it were built as an IC using the corresponding IC
+subcomponents, it would have a broadly similar datasheet to the original part.
+This definition is loose, and a lot of aspects of it need unpacking.
 
-First, we'll need a way to access memory, so we'll need some load and store
-instructions. It's observable by a system bus (i.e., MMIO) whether or not an
-S-mode access is done atomically for a 32-bit word, for a 16-bit halfword, or
-for a byte. Accordingly, we will need native instructions in M-mode for all
-widths.
+Sometimes, the discrete counterpart to an IC subcomponent is only available in
+a very physically different form.  For example, discrete MOSFETs are actually
+arrays of individual MOSFET cells with their gates, sources, and drains tied
+together in parallel.  We will explicitly allow such components, so long as the
+electrical behavior is broadly similar, i.e., it really does behave as the same
+kind of component, for the most part.
 
-To avoid sign extension hardware, we can avoid the signed variants. To avoid an
-adder, we can require that either the base register is x0 or the immediate is
-0. This allows loading and storing to any absolute address in the 4096-byte
-region around 0.
+In some cases, physical structure differences may be important.  For example, a
+MOSFET is actually a 4-terminal device, while cheap discrete MOSFETs are only
+sold as 3-terminal devices.  The former matters when used as pass transistors.
+Thankfully, the CD4007 is still sold.  This IC contains a connected array of
+MOSFETs, and at least one is usable as a four-terminal device.  Accordingly, we
+will sometimes use a separable part of an IC to stand in for a missing discrete
+component.
 
-We could try to avoid a register file by only allowing the x1 register beyond
-x0. This would allow indirect loads that destroy the address, which is useful,
-but only indirect stores of the address itself or zero, which is basically
-useless.
+In cases where a discrete version of a component is unavailable in *any*
+separable form, as is the case for the FLOTOX gates used in EEPROMs, we will
+attempt to create a simulant in terms of other discrete components.  The goal
+of this simulant will be to create a circuit network that stands in as closely
+as possible for the electrical characteristics of the missing component; this
+should still allow us to explore the operation of the broader circuit, while
+the missing component remains some opaque physical device.
+ 
+## Progressiveness
 
-Accordingly, to provide general stores of any value to any address, we need at
-least two registers, and if we need two, then we'll need muxing to select the
-registers to be interfaced with the rest of the CPU. We can avoid such muxing
-by using an SRAM, and that allows us to jump straight to 32 registers.  (This
-should not be taken as the final shape of the register file though.)
+This project aims to *progressively* build an implementation.  The
+implementation should start as simply as possible, and it should gain
+complexity in a way that feels natural.  In particular, the need for complexity
+will be justified along the way by the problems that the simpler system
+creates.  In this way, we will chart a course through computer design that will
+echo that traced by computing architects through history.
 
-A chain of loads and stores allows no decision-making about what to do in what
-order: we cannot form an algorithm. Adding jalr with 0 offset and x0 dest gives
-us an indirect branch and brings the system to Turing completeness.
+To this end, much attention will be paid to modularity and interconnectivity,
+as with a real system.  Hardware is difficult and expensive to design,
+construct, and test, and accordingly, we will endeavor to throw away as little
+as possible.  As it turns out, much of common computer architecture hinges on
+this requirement, and this will become directly apparent as the project
+progresses.
 
-TODO: Traps, interrupts
+## Completeness
 
-TODO: Give full instruction set
+An unusual aspect of computing is that it is *complete*, in the meaning of
+*Turing-complete*. A Turing machine is an insanely simple abstraction, and yet
+is capable of expressing any possible computation.
 
-TODO: Peripherals
+Accordingly, we seek to keep in mind this essential characteristic of
+computation.  We will aim to sprint directly to our goal: to at all points
+after the initial stages have a machine that can play Doom on Linux.  The
+catch is that "play" needs *massive* quotes; while a suitably-equipped Turing
+machine is provably capable of playing Doom, it's far too slow to actually do
+so interactively.  One could, for example, compute a video file that would
+contain a demo session, but it would take many many years.
 
-TODO: Simulation plan
-
+As the implementation grows more complex, it will become apparent how the
+complexity allows the system to grow faster and faster.  This will allow more
+and more applications to become *practically fast*.  Fret not, even the very
+first implementation will have some interesting applications, although none as
+stellar as Doom.  We shall, however, hit all the usual benchmarks along the
+way.  Pong, Tetris, Bad Apple.
