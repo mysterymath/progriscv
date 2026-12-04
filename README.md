@@ -1,13 +1,15 @@
 # Progressive Discrete RISC-V
 
 This project aims to build a modern RISC-V computer, capable of running e.g.
-Doom on Linux with an MMU.  The project is unusual in three respects.
+Doom on Linux with an MMU.  The project is unusual in three respects:
+transparency, progressiveness, and completeness.
 
 ## Transparency
 
-The computer aims to be as transparent as possible, with nothing ever hidden
-or up its sleeve.  Accordingly, every aspect of the system will be well
-documented, and no logical design will be hidden inside of a black box component.
+The computer aims to be as transparent as possible, with nothing ever hidden or
+up its sleeve.  Accordingly, every aspect of the system will be well
+documented, and no logical design will be hidden inside of a black box
+component.
 
 ### Discrete components
 
@@ -85,17 +87,59 @@ An unusual aspect of computing is that it is *complete*, in the meaning of
 *Turing-complete*. A Turing machine is an insanely simple abstraction, and yet
 is capable of expressing any possible computation.
 
-Accordingly, we seek to keep in mind this essential characteristic of
-computation.  We will aim to sprint directly to our goal: to at all points
-after the initial stages have a machine that can play Doom on Linux.  The
-catch is that "play" needs *massive* quotes; while a suitably-equipped Turing
-machine is provably capable of playing Doom, it's far too slow to actually do
-so interactively.  One could, for example, compute a video file that would
-contain a demo session, but it would take many many years.
+The above statement requires some qualification.  A Turing machine operates
+over an infinitely long tape, which is impossible to build in practice.
+Physical machines are very likely only finite state machines, which are less
+powerful.  (A finite state machine has a finite number of states it can be in,
+and the rules by which it transitions from state to state and generates output
+only depend on the input and the current state. A box drawn around part of the
+universe typically has that property.)
 
-As the implementation grows more complex, it will become apparent how the
-complexity allows the system to grow faster and faster.  This will allow more
-and more applications to become *practically fast*.  Fret not, even the very
-first implementation will have some interesting applications, although none as
-stellar as Doom.  We shall, however, hit all the usual benchmarks along the
-way.  Pong, Tetris, Bad Apple.
+Accordingly when we say a machine is Turing-complete, we tend to mean it in the
+sense that instead of being equivalent to a machine with an infinitely long
+tape, it is equivalent to a machine with an arbitrarily long tape.  That is,
+it's straightforward to extend the machine to encompass a problem of any size.
+
+While the above discussion might sound academic, it has direct bearing on what
+complexity buys you in the design of a computer.  A Turing machine with a
+finite tape is an extraordinarily simple machine that is Turing-complete in the
+sense above.  However, for a huge variety of applications, it still may be
+*impractical*.
+
+I've oft heard complaints about how *complicated* computers are, and it's true!
+Computer and software architecture is enormously complex! But, there are
+*reasons* for that, and they aren't obvious. One of the goals of this project
+is to make those reasons directly apparent!
+
+Accordingly, we will start with a system that is Turing-complete, and actually
+show that it is capable, in theory, of running Doom on Linux, our end goal.
+However, such a system, if actually built, would fail that goal in two
+respects. It would be too *expensive* to build, and it would be too *slow*.
+These are usually the two ways in which simple hardware designs fail.
+Complexity can serve to make a design *cheaper* and *faster*.
+
+We will tolerate slowness, as that does nothing to prevent us from
+demonstrating applications that require little computing power.  We cannot
+tolerate expensiveness, since it would make the machine impractical to build
+for a hobbyist.  Accordingly, we will for our simplest designs constrain the
+machine to only what can be affordably built.
+
+The small fragment of the full machine that we can build is Turing-complete.
+Even so, the constraints of speed and cost will prevent it from doing
+everything that we want it to do.  As the full machine becomes more complex,
+although its fundamental nature will not change, it will become cheaper and
+faster.  Being cheaper will allow us to physically build more of it.  Building
+more of it and it becoming faster will allow it to run progressively more
+impressive applications.  We intend to hit all the usual benchmarks along the
+way: Pong, Tetris, Bad Apple, etc.
+
+## Milestones
+
+### [Stage 1: Simulation](stage1-simulation/README.md)
+
+The first thing to do would be to scope out what should be built.  That is,
+what functionality is desired?  This should be done in simulation, since
+software is far more mutable than hardware.  Accordingly, we will build a full
+behavioral simulator for the platform.  This will need some prescience about
+the hardware, since e.g. MMIO and interrupt behavior is observable from
+software, but decisions made here can be revised as needed.
