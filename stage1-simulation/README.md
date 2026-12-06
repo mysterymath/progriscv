@@ -17,7 +17,21 @@ OpenSBI to implement the supervisor binary interface.  We'll configure Linux
 with Buildroot to a minimal system image.
 
 That just covers the CPU; we'll also need to figure out what the CPU is
-connected to.  To play Doom, we'll need permanent storage, a keyboard, a video
-output, and audio output.
+connected to.  To play Doom, we'll need RAM, permanent storage, a keyboard, a
+video output, and audio output.
 
-TODO: Peripherals
+For RAM we'll use some amount of well, RAM. Let's say, 64 GiB. For the
+simulator, we'll say it's accessible "instantly".  For permanent storage, we'll
+just make another 256 MiB of RAM non-volatile.  Let's say it's
+"battery-backed".  We'll get to why this is absurd later.
+
+That takes care of storage; that leaves I/O.  For input,  for Doom and Linux, a
+keyboard is appropriate.  The only plausible protocol it could speak that is
+still made is PS/2.  
+
+For output, we'll have video and audio.  For video we'll have a framebuffer.
+For audio, we'll have a 16-bit MMIO register that sets the voltage at a line
+level audio output.
+
+TODO: How exactly does the PS/2 interface work?
+TODO: How exactly does the framebuffer work?
