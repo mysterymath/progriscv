@@ -10,10 +10,10 @@ hardware; if we get this wrong, we'll go back and revise.
 
 RISC-V is designed such that *traps* in M (machine) mode can emulate
 unhandled instructions in S (supervisor) mode. Linux and other host operating
-systems run in S mode, and "baremetal" game implementations (e.g. Doom) can be
+systems run in S mode, and "baremetal" game implementations (e.g. DOOM) can be
 made to as well. Accordingly, the goal will be to find a minimal subset of M
 that can allow traps to present a sufficiently complete S execution environment
-(SEE) for Linux and Doom.
+(SEE) for Linux and DOOM.
 
 C compilers can typically compile all the way down to RV32I, but Linux requires
 RV32IMA, so that's a good bet for the S instruction set. We'll also need some

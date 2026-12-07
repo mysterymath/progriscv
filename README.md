@@ -1,7 +1,7 @@
 # Progressive Discrete RISC-V
 
 This project aims to build a modern RISC-V computer, capable of running e.g.
-Doom on Linux with an MMU.  The project is unusual in three respects:
+DOOM on Linux with an MMU.  The project is unusual in three respects:
 transparency, progressiveness, and completeness.
 
 ## Transparency
@@ -112,7 +112,7 @@ Computer and software architecture is enormously complex! But, there are
 is to make those reasons directly apparent!
 
 Accordingly, we will start with a system that is Turing-complete, and actually
-show that it is capable, in theory, of running Doom on Linux, our end goal.
+show that it is capable, in theory, of running DOOM on Linux, our end goal.
 However, such a system, if actually built, would fail that goal in two
 respects. It would be too *expensive* to build, and it would be too *slow*.
 These are usually the two ways in which simple hardware designs fail.
