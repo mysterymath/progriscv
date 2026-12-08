@@ -24,11 +24,13 @@ answer for any mathematical question?
 Church and Turing answered this question by building powerful mathematical
 models of "simple mechanical procedures" a human could follow.  These models
 could encode a lot of mathematical questions, and they could provide plausible
-means to answer those questions in simple cases: 2 + 2 = 4, well, look up the LHS in an addition table, compare the number on the two sides... okay, yes!
+means to answer those questions in simple cases.  2 + 2 = 4?  Well, look up the
+left-hand side in an addition table, compare the result to the right-hand
+side... okay, yes!
 
-In fact, these models were powerful enough to could encode questions about
+In fact, these models were powerful enough to encode questions about
 *themselves*.  From this, a neat little argument shows that there is an unusual
-question they can ask about themselves.  For this question, they  must
+question they can ask about themselves.  For this question, they must
 necessarily either produce a wrong answer, or they must fail to ever produce an
 answer.  Amazingly, the argument doesn't depend on the details of the system,
 only that it can describe itself.  And anything powerful enough to describe all
@@ -37,22 +39,36 @@ problem is unsolvable!
 
 Now, there's something interesting about the models that Church and Turing came
 up with.  The Turing machine and Church's lambda calculus ended up being
-equivalent to each other!  You can write a "simulator" for the lambda calculus
-for a Turing machine, and you can write a simulator for the Turing machine in
-lambda calculus.  So neither model can solve more kinds of problems than
-the other.
+equivalent to each other!  You can encode questions about a Turing machine in
+lambda calculus, and you can encode questions about a lambda calculus
+expression in a Turing machine.  Then, you can ask a most wondrous question,
+"Would the *other* model answer yes or no for this question?"  Now, as
+mentioned previously, neither model can universally answer that question; it is
+undecidable.  But you *can* set it up so that when a model answers, it is
+always the correct answer, and that it answers exactly the same set of
+questions that the other model does.  We call this "simulation": one machine is
+simulating the other.  Models that can simulate Turing machines and that Turing
+machines can simulate we call Turing-equivalent.
 
-Here's something more interesting.  Hundreds more models have been created for
+You can also simulate a Turing machine in itself.  That means you can write a
+single "universal" Turing machine that can act as any other.  The behavior of
+the model can be its *input*: "software" to the universal Turing machine's
+"hardware."  It's not just Turing machines that can do this either; any
+Turing-equivalent model can.
+
+Here's something very interesting.  Hundreds more models have been created for
 mathematical systems of steps that a person could carry out to answer
 mathematical questions, but none have ever been found that cannot be simulated
 by a Turing machine.  We've found weaker models that cannot simulate Turing
 machines themselves, but Turing machines can still simulate them.  We've built
 more powerful models that Turing machines can't simulate, but these have no
 plausible way for a person to execute the steps!  So, we now have an unproven
-thesis, the Church-Turing thesis: that the Turing machine, and the machines
-equivalent to it, form the essence of what mathematical questions are
-"decidable", or "computable", and what it means for a machine or person to
-decide them.
+thesis, the Church-Turing thesis: that Turing-equivalent models form the
+essence of what mathematical questions are "decidable," or "computable," and
+what it means for a machine or person to decide them.
+
+TODO: Pictures of Church, Turing
+TODO: Symbology for turing machine, lambda calculus
 
 ## Turing Machine
 
@@ -61,23 +77,36 @@ models of computation.  A Turing machine can be thought of as a little robot
 floating above an infinitely long tape of cells.
 
 Each cell of the tape has one of a finite set of symbols written on it; and
-unless otherwise mentioned, each cell is set to a special blank symbol.
+unless otherwise mentioned, each cell is set to a special blank symbol.  The
+robot starts at a portion of the tape pre-filled with symbols that represent
+the mathematical question being asked.
 
-The robot, meanwhile, starts in some internal state.  Based on a finite internal
-table, it looks up what to do next based on its current state and the symbol on
-the tape at the current position.
+The robot, meanwhile, starts in some internal state.  Using its current state
+and the symbol on the tape at its current position, the robot looks up what to
+do next in a finite internal table.
 
-OLD
+If the table has no entry for the current state and tape symbol combination,
+then the machine halts.  The current cell contains the answer to the question:
+the blank symbol means no, all other symbols mean yes.
 
-positionFirst, it writes
-a new symbol (possibly the blank) onto the current cell.  Then, it may move one
-cell left, move one cell right, or stay where it is.  Finally, it moves to a
-new internal state (possibly staying at the same state).
+Otherwise, the table entry contains a symbol, a state, and one of "left" or
+"right."  The robot writes the symbol to the current cell, sets itself to the
+new state, and moves itself one cell left or right.
 
-(This is an informal version of Hopcroft & Ulman, 1979.) 
+That's it, that's the whole thing!  Say we could build a universal Turing
+machine in hardware, and pass it, uh, infinitely long tapes, describing all
+sorts of interesting mathematical questions and all sorts of machines to solve
+them.  Well, then, we'd have a machine we could use to get answers to those
+questions: a computer!  (This is a lie.)
 
 TODO: Animation
+TODO: Animation of a turing machine computing something crazy
 
-That's it!
+## Input/Output
 
+"Wait a minute!" you might say.  "What is all this math nonsense, I was
+promised cat pictures."  And that's a fair point!  I've baited and switched
+you; I promised a way to tell whether a machine was capable of showing you cat
+pictures, and instead I showed you a way to tell whether a machine was capable
+of answering math questions.  Sorry.  I'll redeem myself!
 
