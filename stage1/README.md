@@ -11,25 +11,73 @@ to view a cat picture?
 
 Some objects in the universe can do these things, and others cannot.  What is
 the difference between those two kinds of objects, intrinsically?  To build
-one, we'll need to answer this question! Believe it or not, it has a good
-answer! Alonzo Church and Alan Turing did foundational work on it back in the
-1930s, and modern computing owes an enormous debt to their work.
+one, we'll need to answer this question!  Believe it or not, it has a good
+answer!  But it'll take us a little while to get there.
 
-They largely were talking about computers though, not in the modern sense.
-They were thinking instead about "computation," in general. Computation is
-following a set of mathematical rules to transform some input into some output.
-What sets it apart from regular mathematics is that it doesn't require
-"inspiration"; everything one needs to do to obtain the output from the input
-is spelled out in the rules, the "algorithm."  Church and Turing were looking
-for ways to mathematically model computation itself, and they did find simple
-ways to do so!
+## Computation
 
-As it turns out, computation is broad enough to encompass playing video games,
-getting on the Internet, and viewing cat pictures.  The thing that separates a
-box that can do these things from a box that can't is whether or not it's
-equivalent to one of of these models of computation that Church and Turing
-studied!
+In the 1930s, Alonzo Church and Alan Turing were trying to solve the
+"Entscheidungsproblem," or "Decision Problem."  The question is simple: is
+there a mechanical procedure a human could follow to arrive at a correct yes/no
+answer for any mathematical question?
 
-The model of computation we'll discuss here is the "Turing machine."
+Church and Turing answered this question by building powerful mathematical
+models of "simple mechanical procedures" a human could follow.  These models
+could encode a lot of mathematical questions, and they could provide plausible
+means to answer those questions in simple cases: 2 + 2 = 4, well, look up the LHS in an addition table, compare the number on the two sides... okay, yes!
+
+In fact, these models were powerful enough to could encode questions about
+*themselves*.  From this, a neat little argument shows that there is an unusual
+question they can ask about themselves.  For this question, they  must
+necessarily either produce a wrong answer, or they must fail to ever produce an
+answer.  Amazingly, the argument doesn't depend on the details of the system,
+only that it can describe itself.  And anything powerful enough to describe all
+mathematical questions must be able to describe itself, and so the decision
+problem is unsolvable!
+
+Now, there's something interesting about the models that Church and Turing came
+up with.  The Turing machine and Church's lambda calculus ended up being
+equivalent to each other!  You can write a "simulator" for the lambda calculus
+for a Turing machine, and you can write a simulator for the Turing machine in
+lambda calculus.  So neither model can solve more kinds of problems than
+the other.
+
+Here's something more interesting.  Hundreds more models have been created for
+mathematical systems of steps that a person could carry out to answer
+mathematical questions, but none have ever been found that cannot be simulated
+by a Turing machine.  We've found weaker models that cannot simulate Turing
+machines themselves, but Turing machines can still simulate them.  We've built
+more powerful models that Turing machines can't simulate, but these have no
+plausible way for a person to execute the steps!  So, we now have an unproven
+thesis, the Church-Turing thesis: that the Turing machine, and the machines
+equivalent to it, form the essence of what mathematical questions are
+"decidable", or "computable", and what it means for a machine or person to
+decide them.
 
 ## Turing Machine
+
+Let's zoom in on the Turing machine, the more "mechanical" of the two classic
+models of computation.  A Turing machine can be thought of as a little robot
+floating above an infinitely long tape of cells.
+
+Each cell of the tape has one of a finite set of symbols written on it; and
+unless otherwise mentioned, each cell is set to a special blank symbol.
+
+The robot, meanwhile, starts in some internal state.  Based on a finite internal
+table, it looks up what to do next based on its current state and the symbol on
+the tape at the current position.
+
+OLD
+
+positionFirst, it writes
+a new symbol (possibly the blank) onto the current cell.  Then, it may move one
+cell left, move one cell right, or stay where it is.  Finally, it moves to a
+new internal state (possibly staying at the same state).
+
+(This is an informal version of Hopcroft & Ulman, 1979.) 
+
+TODO: Animation
+
+That's it!
+
+
