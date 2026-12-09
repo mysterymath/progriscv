@@ -18,54 +18,63 @@ answer!  But it'll take us a little while to get there.
 
 In the 1930s, Alonzo Church and Alan Turing were trying to solve the
 "Entscheidungsproblem," or "Decision Problem."  The question is simple: is
-there a mechanical procedure a human could follow to arrive at a correct yes/no
-answer for any mathematical question?
+there a mechanical procedure a human could follow to arrive at a correct answer
+for any mathematical question?
 
 Church and Turing answered this question by building powerful mathematical
 models of "simple mechanical procedures" a human could follow.  These models
 could encode a lot of mathematical questions, and they could provide plausible
-means to answer those questions in simple cases.  2 + 2 = 4?  Well, look up the
-left-hand side in an addition table, compare the result to the right-hand
-side... okay, yes!
+means to answer those questions in simple cases.  2 + 2 =?  Well, look up the
+left-hand side in an addition table, and produce the result as output... 4!
 
 In fact, these models were powerful enough to encode questions about
-*themselves*.  From this, a neat little argument shows that there is an unusual
-question they can ask about themselves.  For this question, they must
-necessarily either produce a wrong answer, or they must fail to ever produce an
-answer.  Amazingly, the argument doesn't depend on the details of the system,
-only that it can describe itself.  And anything powerful enough to describe all
-mathematical questions must be able to describe itself, and so the decision
-problem is unsolvable!
+*themselves*.  This lets you ask some very unusual questions.  For example,
+"Given this question and this model, does the model produce an answer?"  These
+are the kinds of questions that mathematicians think of, you see.  Imagine you
+had a model that could answer this question.  Then you could derive a horrible
+model that does this: "Ask whether the given model produces an answer, and
+produce an answer if and only if the model doesn't."  Mathematicians are tricky
+people, you see.
 
-Now, there's something interesting about the models that Church and Turing came
-up with.  The Turing machine and Church's lambda calculus ended up being
-equivalent to each other!  You can encode questions about a Turing machine in
-lambda calculus, and you can encode questions about a lambda calculus
-expression in a Turing machine.  Then, you can ask a most wondrous question,
-"Would the *other* model answer yes or no for this question?"  Now, as
-mentioned previously, neither model can universally answer that question; it is
-undecidable.  But you *can* set it up so that when a model answers, it is
-always the correct answer, and that it answers exactly the same set of
-questions that the other model does.  We call this "simulation": one machine is
-simulating the other.  Models that can simulate Turing machines and that Turing
-machines can simulate we call Turing-equivalent.
+Next, we can, of course, ask the horrible model about itself.  Tricky tricky
+people.  The horrible model would then ask whether the horrible model produces
+an answer, and then it would produce an answer... whenever it doesn't.  This is
+a contradiction, which means that one of our assumptions is wrong.  We only
+assumed that it's possible to build a model that can answer the question,
+"Given this question and this model, does the model produce an answer?"  So,
+it's actually not always possible to answer that question, which is called the
+halting problem.
 
-You can also simulate a Turing machine in itself.  That means you can write a
-single "universal" Turing machine that can act as any other.  The behavior of
-the model can be its *input*: "software" to the universal Turing machine's
-"hardware."  It's not just Turing machines that can do this either; any
-Turing-equivalent model can.
+This argument requires very little from the model to succeed: it just needs to
+be able to ask and possibly answer questions about itself, and to flip whether
+or not it's willing to answer.  Anything powerful enough to describe all
+mathematical questions must be at least this capable, so the decision problem
+is unsolvable!
 
-Here's something very interesting.  Hundreds more models have been created for
-mathematical systems of steps that a person could carry out to answer
-mathematical questions, but none have ever been found that cannot be simulated
-by a Turing machine.  We've found weaker models that cannot simulate Turing
-machines themselves, but Turing machines can still simulate them.  We've built
-more powerful models that Turing machines can't simulate, but these have no
-plausible way for a person to execute the steps!  So, we now have an unproven
-thesis, the Church-Turing thesis: that Turing-equivalent models form the
-essence of what mathematical questions are "decidable," or "computable," and
-what it means for a machine or person to decide them.
+Now, there are some other fascinating consequences of the fact that these
+models can ask questions about themselves.  You can ask the question "Given
+this model and this question, what would the model answer?"  It turns out that
+you actually *can* build a model that answers this question correctly, so long
+as you don't mind it failing to answer whenever the model it's asking about
+would.  We say then that a "universal" model is "simulating" the behavior of
+another.  This is analogous not only to the way that an emulator simulates
+hardware, but also the way that hardware runs software.
+
+There's something else *very* interesting about the models that Church and
+Turing came up with.  The Turing machine and Church's lambda calculus can
+actually simulate each other!  Models that can simulate Turing machines and that
+Turing machines can simulate we call Turing-equivalent.
+
+Hundreds more models have been created for mathematical systems of steps that a
+person could carry out to answer mathematical questions, but none have ever
+been found that cannot be simulated by a Turing machine.  We've found weaker
+models that cannot simulate Turing machines themselves, but Turing machines can
+still simulate them.  We've built more powerful models that Turing machines
+can't simulate, but these have no plausible way for a person to execute the
+steps!  So, we now have an unproven thesis, the Church-Turing thesis: that
+Turing-equivalent models form the essence of what mathematical questions are
+"decidable," or "computable," and what it means for a machine or person to
+decide them.
 
 TODO: Pictures of Church, Turing
 TODO: Symbology for turing machine, lambda calculus
@@ -86,8 +95,8 @@ and the symbol on the tape at its current position, the robot looks up what to
 do next in a finite internal table.
 
 If the table has no entry for the current state and tape symbol combination,
-then the machine halts.  The current cell contains the answer to the question:
-the blank symbol means no, all other symbols mean yes.
+then the machine halts.  The region from the current cell right to the next
+blank (which may be the current cell) contains the answer to the question.
 
 Otherwise, the table entry contains a symbol, a state, and one of "left" or
 "right."  The robot writes the symbol to the current cell, sets itself to the
@@ -95,7 +104,7 @@ new state, and moves itself one cell left or right.
 
 That's it, that's the whole thing!  Say we could build a universal Turing
 machine in hardware, and pass it, uh, infinitely long tapes, describing all
-sorts of interesting mathematical questions and all sorts of machines to solve
+sorts of interesting mathematical questions and all sorts of machines to answer
 them.  Well, then, we'd have a machine we could use to get answers to those
 questions: a computer!  (This is a lie.)
 
