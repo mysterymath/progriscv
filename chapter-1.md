@@ -16,8 +16,8 @@ answer!  But it'll take us a little while to get there.
 
 ## Computation
 
-In the 1930s, Alonzo Church and Alan Turing were trying to solve the
-"Entscheidungsproblem," or "Decision Problem."  The question is simple: is
+In the 1930s, [Alonzo Church] and [Alan Turing] were trying to solve the
+"[Entscheidungsproblem]," or "Decision Problem."  The question is simple: is
 there a mechanical procedure a human could follow to arrive at a correct answer
 for any mathematical question?
 
@@ -43,7 +43,7 @@ a contradiction, which means that one of our assumptions is wrong.  We only
 assumed that it's possible to build a model that can answer the question,
 "Given this question and this model, does the model produce an answer?"  So,
 it's actually not always possible to answer that question, which is called the
-halting problem.
+[halting problem].
 
 This argument requires very little from the model to succeed: it just needs to
 be able to ask and possibly answer questions about itself, and to flip whether
@@ -56,24 +56,24 @@ models can ask questions about themselves.  You can ask the question "Given
 this model and this question, what would the model answer?"  It turns out that
 you actually *can* build a model that answers this question correctly, so long
 as you don't mind it failing to answer whenever the model it's asking about
-would.  We say then that a "universal" model is "simulating" the behavior of
+would.  We say then that a "[universal]" model is "simulating" the behavior of
 another.  This is analogous not only to the way that an emulator simulates
 hardware, but also the way that hardware runs software.
 
 There's something else *very* interesting about the models that Church and
-Turing came up with.  The Turing machine and Church's lambda calculus can
-actually simulate each other!  Models that can simulate Turing machines and that
-Turing machines can simulate we call Turing-equivalent.
+Turing came up with.  The [Turing machine] and Church's [lambda calculus] can
+actually simulate each other!  Models that can simulate Turing machines and
+that Turing machines can simulate we call [Turing-equivalent].
 
 Hundreds more models have been created for mathematical systems of steps that a
 person could carry out to answer mathematical questions, but none have ever
 been found that cannot be simulated by a Turing machine.  We've found weaker
 models that cannot simulate Turing machines themselves, but Turing machines can
-still simulate them.  We've built more powerful models that Turing machines
+still simulate them.  We've built [more powerful models] that Turing machines
 can't simulate, but these have no plausible way for a person to execute the
-steps!  So, we now have an unproven thesis, the Church-Turing thesis: that
+steps!  So, we now have an unproven thesis, the [Church-Turing thesis]: that
 Turing-equivalent models form the essence of what mathematical questions are
-"decidable," or "computable," and what it means for a machine or person to
+"[decidable]," or "[computable]," and what it means for a machine or person to
 decide them.
 
 TODO: Pictures of Church, Turing
@@ -155,7 +155,7 @@ the request to send out to it!  And that request depends on the input from the
 user.  We can't possibly have the details of a cat picture that we don't know
 we need to ask for yet!  Outputs can be *caused by* inputs, and inputs can be
 *caused by* outputs.  So, we need a notion of time in order for the system to
-be *interactive*.
+be *[interactive]*.
 
 Let's step back.  Earlier, in English, we described the *behavior* that our cat
 picture machine should have.  We can produce a mathematical model of this
@@ -197,7 +197,7 @@ again is... outside the model.  And very informal, particularly regarding what
 input and output are.  This model is actually a variant of Goldin's persistent
 Turing machine, so we could formalize it that way.  However, that would move us
 further away from something simple to physically make.  I'll use an approach
-called "memory-mapped I/O" (MMIO) instead.
+called "[memory-mapped I/O]" (MMIO) instead.
 
 Let's modify our Turing machine so that it never actually halts: its table
 always says what happens next.  Some cells stand in for input devices, and some
@@ -226,3 +226,18 @@ mathematical computation and a model of an interactive machine that can exhibit
 any behavior where the next step is computable.  That's a computer!
 
 Next time, we'll start talking about how to actually *make* one.
+
+[Alonzo Church]: https://en.wikipedia.org/wiki/Alonzo_Church
+[Alan Turing]: https://en.wikipedia.org/wiki/Alan_Turing
+[Entscheidungsproblem]: https://en.wikipedia.org/wiki/Entscheidungsproblem
+[halting problem]: https://en.wikipedia.org/wiki/Halting_problem
+[universal]: https://en.wikipedia.org/wiki/Universal_Turing_machine
+[Turing machine]: https://en.wikipedia.org/wiki/Turing_machine
+[lambda calculus]: https://en.wikipedia.org/wiki/Lambda_calculus
+[Turing-equivalent]: https://en.wikipedia.org/wiki/Turing_completeness
+[more powerful models]: https://en.wikipedia.org/wiki/Hypercomputation
+[Church-Turing thesis]: https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis
+[decidable]: https://en.wikipedia.org/wiki/Decidability_%28logic%29
+[computable]: https://en.wikipedia.org/wiki/Computable_function
+[interactive]: https://en.wikipedia.org/wiki/Interactive_computation
+[memory-mapped I/O]: https://en.wikipedia.org/wiki/Memory-mapped_I/O_and_port-mapped_I/O
