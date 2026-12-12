@@ -117,8 +117,10 @@ sorts of interesting mathematical questions and all sorts of machines to answer
 them.  Well, then, we'd have a machine we could use to get answers to those
 questions: a computer!  (This is a lie.)
 
-TODO: Animation
-TODO: Animation of a turing machine computing something crazy
+You can try out Anthony Morphett's [Turing machine simulator] to see one solve
+real problems.  In particular, you might want to check out the demonstration of
+a Universal Turing Machine simulating a Turing machine; it's quite neat and
+illuminating!
 
 ## Input/Output
 
@@ -265,3 +267,4 @@ is known to exist.
 [turing photo]: https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg
 [turing machine photo]: https://commons.wikimedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg
 [CC BY 3.0]: https://creativecommons.org/licenses/by/3.0/
+[Turing machine simulator]: https://morphett.info/turing/turing.html
