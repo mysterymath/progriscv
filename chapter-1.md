@@ -21,6 +21,13 @@ In the 1930s, [Alonzo Church] and [Alan Turing] were trying to solve the
 there a mechanical procedure a human could follow to arrive at a correct answer
 for any mathematical question?
 
+![Alonzo Church](chapter-1-images/alonzo-church.jpg)
+![Alan Turing](chapter-1-images/alan-turing.jpg)
+
+*Alonzo Church ([photo][church photo] from Princeton University, used under
+fair use) and Alan Turing in 1951 ([photo][turing photo] by Elliott & Fry,
+public domain).*
+
 Church and Turing answered this question by building powerful mathematical
 models of "simple mechanical procedures" a human could follow.  These models
 could encode a lot of mathematical questions, and they could provide plausible
@@ -76,14 +83,16 @@ Turing-equivalent models form the essence of what mathematical questions are
 "[decidable]," or "[computable]," and what it means for a machine or person to
 decide them.
 
-TODO: Pictures of Church, Turing
-TODO: Symbology for turing machine, lambda calculus
-
 ## Turing Machine
 
 Let's zoom in on the Turing machine, the more "mechanical" of the two classic
 models of computation.  A Turing machine can be thought of as a little robot
 floating above an infinitely long tape of cells.
+
+![A physical model of a Turing machine](chapter-1-images/turing-machine-model.jpg)
+
+*A Turing machine model built by Mike Davey.  [Photo][turing machine photo] by
+Rocky Acosta, [CC BY 3.0]; scaled down.*
 
 Each cell of the tape has one of a finite set of symbols written on it; and
 unless otherwise mentioned, each cell is set to a special blank symbol.  The
@@ -232,6 +241,12 @@ Next time, we'll start talking about how to actually *make* one.
 This work is marked CC0 1.0.  To view a copy of this mark, visit
 https://creativecommons.org/publicdomain/zero/1.0/
 
+The images are credited where they appear and are under their own terms, not
+the mark above.  The photograph of Alonzo Church is copyrighted; it is used
+here under fair use (Section 107 of the U.S. Copyright Act), at low resolution
+and for noncommercial educational purposes, because no free photograph of him
+is known to exist.
+
 [Alonzo Church]: https://en.wikipedia.org/wiki/Alonzo_Church
 [Alan Turing]: https://en.wikipedia.org/wiki/Alan_Turing
 [Entscheidungsproblem]: https://en.wikipedia.org/wiki/Entscheidungsproblem
@@ -246,3 +261,7 @@ https://creativecommons.org/publicdomain/zero/1.0/
 [computable]: https://en.wikipedia.org/wiki/Computable_function
 [interactive]: https://en.wikipedia.org/wiki/Interactive_computation
 [memory-mapped I/O]: https://en.wikipedia.org/wiki/Memory-mapped_I/O_and_port-mapped_I/O
+[church photo]: https://en.wikipedia.org/wiki/File:Alonzo_Church.jpg
+[turing photo]: https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg
+[turing machine photo]: https://commons.wikimedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg
+[CC BY 3.0]: https://creativecommons.org/licenses/by/3.0/
