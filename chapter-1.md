@@ -227,6 +227,11 @@ any behavior where the next step is computable.  That's a computer!
 
 Next time, we'll start talking about how to actually *make* one.
 
+---
+
+This work is marked CC0 1.0.  To view a copy of this mark, visit
+https://creativecommons.org/publicdomain/zero/1.0/
+
 [Alonzo Church]: https://en.wikipedia.org/wiki/Alonzo_Church
 [Alan Turing]: https://en.wikipedia.org/wiki/Alan_Turing
 [Entscheidungsproblem]: https://en.wikipedia.org/wiki/Entscheidungsproblem

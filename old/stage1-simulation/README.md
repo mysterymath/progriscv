@@ -119,3 +119,8 @@ frame.
 | Bit Range | Name | R/W | Behavior |
 | --- | --- | --- | --- |
 | 0 | VBLANK | R/W | Indicates a VBLANK has occurred. Writing 1 clears; writing 0 has no effect. |
+
+---
+
+This work is marked CC0 1.0.  To view a copy of this mark, visit
+https://creativecommons.org/publicdomain/zero/1.0/

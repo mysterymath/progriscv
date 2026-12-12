@@ -63,3 +63,8 @@ means.  We'll start by modeling what it is to be a computer, as simply as
 possible.  This may sound simple, but it isn't!  And the work done here will
 form the basis for building the simplest possible computer, without any bells
 and whistles.
+
+---
+
+This work is marked CC0 1.0.  To view a copy of this mark, visit
+https://creativecommons.org/publicdomain/zero/1.0/
