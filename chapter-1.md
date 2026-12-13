@@ -238,6 +238,63 @@ any behavior where the next step is computable.  That's a computer!
 
 Next time, we'll start talking about how to actually *make* one.
 
+## Finite State Machines
+
+We can't actually make one.  A Turing machine has an infinitely long tape, so
+we can't build one in the physical world.  Worse, all of the machines that we
+know how to build have a finite number of states they can be in (including
+their equivalent of "tape"), and no mathematical model with a finite number of
+states can be Turing-equivalent.  You can show that such machines are
+equivalent instead to the less powerful but appropriately named "[finite state
+machine]" (FSM).
+
+An FSM is basically just the table part of a Turing machine: you have a finite
+set of states, and a finite table tells you what state to go to based on the
+current state.  One can encode the input fully into which state you start from,
+and the output from which state you stop on.  It's worth noting that this more
+or less reduces to a finite lookup table from inputs (one state per) to outputs
+(one state per).  FSMs are more interesting once you make them interactive.
+Then, you can have the table select the next state based on both the current
+state and the current input, and the current output depends on the current
+state.  (We will later see that this provides a powerful design technique for
+real machines.)
+
+Admittedly, this is a heck of a caveat to throw in at the last second.  One
+might wonder why we spent so long talking about Turing machines if we don't
+have a prayer of building one.  If we can only build an FSM, why did we only
+talk about them as an afterthought?
+
+First, think about how we started this: by talking about mathematical
+computability.  We want some degree of assurance that our computer, once we
+build it, is sufficiently general to exhibit the behaviors we want.  The
+arguments we used for Turing machines don't work for FSMs; indeed, it's trivial
+to show that they aren't even expressive enough to answer questions about
+themselves.  If a Turing machine were buildable, we would absolutely prefer to
+build one.
+
+Second, we can rephrase a Turing machine as having an *arbitrarily* long tape.
+And arguably this is true of a physical computer as well.  The tape for a
+physical computer corresponds to its memory, and that memory can be extended up
+to the max addressable by the machine.  The max addressable memory can be
+extended without bound too!
+
+Admittedly the same property is true of FSMs: one can extend them without
+bound.  However, Turing machines have this notion built in: while the tape
+extends infinitely, the table does not; it is fixed and finite.  This is more
+similar to the nature of a physical computer: for the most part, when you add
+more RAM, the CPU doesn't need to change.  It only does once you exceed the
+address size, and doubling the address size doesn't change the fundamental
+nature of the machine.  By contrast, extending an FSM extends both its states
+and its table, which hides this distinction.
+
+Lastly, the kinds of questions we are interested in answering are those that
+can be *practically* answered, that is, answered within some bounds of cost and
+time.  A question that is too expensive to answer or where the answer would
+arrive too late to be useful may as well be unanswerable.  A Turing machine
+with a fixed, finite tape can answer all practically answerable questions,
+since tape costs money, and since it takes time for the machine to scroll
+arbitrarily far down the tape!
+
 ---
 
 This work is marked CC0 1.0.  To view a copy of this mark, visit
@@ -263,6 +320,7 @@ is known to exist.
 [computable]: https://en.wikipedia.org/wiki/Computable_function
 [interactive]: https://en.wikipedia.org/wiki/Interactive_computation
 [memory-mapped I/O]: https://en.wikipedia.org/wiki/Memory-mapped_I/O_and_port-mapped_I/O
+[finite state machine]: https://en.wikipedia.org/wiki/Finite-state_machine
 [church photo]: https://en.wikipedia.org/wiki/File:Alonzo_Church.jpg
 [turing photo]: https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg
 [turing machine photo]: https://commons.wikimedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg
